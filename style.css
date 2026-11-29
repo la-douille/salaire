@@ -60,17 +60,17 @@ main {
   border-radius: 28px;
   color: #fff;
   background:
-    radial-gradient(circle at 110% -10%, rgba(251, 146, 60, 0.6), transparent 55%),
-    radial-gradient(circle at -10% 120%, rgba(127, 29, 29, 0.55), transparent 55%),
-    linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #e11d48 100%);
-  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.3);
+    radial-gradient(circle at 100% 0%, rgba(220, 38, 38, 0.22), transparent 50%),
+    linear-gradient(160deg, #1f1a19 0%, #171312 100%);
+  box-shadow: 0 10px 28px rgba(26, 20, 20, 0.18);
+  border-top: 4px solid #dc2626;
 }
 .surtitre {
   display: inline-block;
   margin: 0 0 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(220, 38, 38, 0.18); color: #fca5a5;
   font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
 }
 h1 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; }
@@ -80,16 +80,16 @@ h1 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spac
 .tarif {
   padding: 10px 12px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex; flex-direction: column;
 }
-.tarif span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); }
+.tarif span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.6); }
 .tarif strong { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tarif.gva { background: rgba(255, 255, 255, 0.96); color: #b91c1c; border-color: transparent; }
-.tarif.gva span { color: #4b5563; }
-.vs { font-size: 0.8rem; font-weight: 700; color: rgba(255, 255, 255, 0.75); text-transform: uppercase; }
+.tarif.lsn strong { color: #fca5a5; }
+.tarif.gva { background: rgba(255, 255, 255, 0.06); color: #86efac; border-color: rgba(134, 239, 172, 0.35); }
+.tarif.gva span { color: rgba(255, 255, 255, 0.6); }
+.vs { font-size: 0.8rem; font-weight: 700; color: rgba(255, 255, 255, 0.45); text-transform: uppercase; }
 
 /* Cartes */
 .carte {
