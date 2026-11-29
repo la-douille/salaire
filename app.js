@@ -48,8 +48,8 @@ function mettreAJour() {
 
   let lpp = false;
   if (avecLpp) {
-    const montantFiche = lireNombre($("montant-lpp").value);
-    lpp = { taux: montantFiche ? tauxLppDepuisFiche(montantFiche, heures) : LPP.tauxEmploye };
+    const age = document.querySelector('input[name="age"]:checked').value;
+    lpp = { taux: TAUX_LPP_AGE[age] };
   }
 
   const lausanne = calculerFiche(heures, TAUX.lausanne, lpp);
@@ -63,16 +63,15 @@ function mettreAJour() {
   remplirDetail($("geneve-detail"), geneve);
 
   const diffNet = geneve.net - lausanne.net;
-  $("diff-net").textContent = signe(diffNet);
-  $("diff-brut").textContent = `${signe(geneve.brut - lausanne.brut)} brut`;
-  $("diff-annee").textContent = signe(diffNet * 12);
+  $("diff-net").textContent = signe(-diffNet);
+  $("diff-brut").textContent = `net par rapport à Genève (${signe(lausanne.brut - geneve.brut)} brut)`;
+  $("diff-annee").textContent = signe(-diffNet * 12);
 
   // Équivalent en heures : la part de chaque heure qu'un salaire genevois paierait en plus.
   const part = 1 - TAUX.lausanne / TAUX.geneve;
   $("heures-offertes").textContent = duree(heures * part * 60);
+  $("une-sur").textContent = Math.round(1 / part);
   $("par-heure").textContent = chf(TAUX.geneve - TAUX.lausanne);
-  $("ecart-pct").textContent =
-    ((TAUX.geneve / TAUX.lausanne - 1) * 100).toLocaleString("fr-CH", { maximumFractionDigits: 1 }) + " %";
 
   const heuresAnnee = heures * part * 12;
   $("heures-annee").textContent = `${Math.round(heuresAnnee)} h`;
@@ -81,8 +80,9 @@ function mettreAJour() {
   $("resultat").hidden = false;
 }
 
-["heures", "montant-lpp"].forEach((id) => $(id).addEventListener("input", mettreAJour));
+$("heures").addEventListener("input", mettreAJour);
 $("lpp").addEventListener("change", mettreAJour);
+document.querySelectorAll('input[name="age"]').forEach((r) => r.addEventListener("change", mettreAJour));
 mettreAJour();
 
 // Ouvrir le détail d'une ville ouvre aussi l'autre, pour comparer ligne par ligne.

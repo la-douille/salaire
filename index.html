@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#b91c1c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#7f1d1d" media="(prefers-color-scheme: dark)">
   <title>Salaire horaire : Lausanne ou Genève</title>
   <meta name="description" content="Calcule ta fiche de salaire au tarif de Lausanne (21,45 CHF/h) et de Genève (24,60 CHF/h), et compare.">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main>
-    <header>
+    <header class="hero">
       <p class="surtitre">Calculateur de salaire</p>
       <h1>Lausanne ou Genève&nbsp;?</h1>
-      <p class="intro">Entre tes heures du mois pour voir ta fiche de salaire aux deux tarifs horaires.</p>
+      <p class="intro">Entre tes heures du mois et découvre ta fiche de salaire aux deux tarifs.</p>
       <div class="tarifs">
-        <div><span>Lausanne</span><strong>21,45 CHF/h</strong></div>
-        <div><span>Genève</span><strong>24,60 CHF/h</strong></div>
+        <div class="tarif lsn"><span>Lausanne</span><strong>21,45 CHF/h</strong></div>
+        <div class="vs">vs</div>
+        <div class="tarif gva"><span>Genève</span><strong>24,60 CHF/h</strong></div>
       </div>
     </header>
 
@@ -34,19 +35,22 @@
         <span>Je cotise à la LPP (2<sup>e</sup> pilier)</span>
       </label>
       <div id="bloc-lpp" class="champ-lpp" hidden>
-        <p class="info-lpp">Calculée automatiquement selon le salaire.</p>
-        <label for="montant-lpp">Montant LPP de ta fiche <span class="facultatif">facultatif, pour plus de précision</span></label>
-        <div class="champ petit">
-          <input id="montant-lpp" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
-          <span class="unite">CHF</span>
+        <p class="label-age">Ton âge</p>
+        <div class="ages" role="radiogroup" aria-label="Ton âge">
+          <label><input type="radio" name="age" value="18"><span>−25</span></label>
+          <label><input type="radio" name="age" value="25" checked><span>25-34</span></label>
+          <label><input type="radio" name="age" value="35"><span>35-44</span></label>
+          <label><input type="radio" name="age" value="45"><span>45-54</span></label>
+          <label><input type="radio" name="age" value="55"><span>55+</span></label>
         </div>
+        <p class="info-lpp">La LPP est calculée automatiquement selon ton âge et ton salaire.</p>
       </div>
     </section>
 
     <section id="resultat" hidden>
       <div class="comparaison">
-        <article class="carte ville">
-          <div class="ville-tete"><h2>Lausanne</h2><span>21,45 CHF/h</span></div>
+        <article class="carte ville lausanne">
+          <div class="ville-tete"><h2><i class="pastille"></i>Lausanne</h2><span>21,45 CHF/h</span></div>
           <dl>
             <dt>Brut</dt><dd id="lausanne-brut"></dd>
             <dt>Net</dt><dd class="net" id="lausanne-net"></dd>
@@ -58,7 +62,7 @@
         </article>
 
         <article class="carte ville geneve">
-          <div class="ville-tete"><h2>Genève</h2><span>24,60 CHF/h</span></div>
+          <div class="ville-tete"><h2><i class="pastille"></i>Genève</h2><span>24,60 CHF/h</span></div>
           <dl>
             <dt>Brut</dt><dd id="geneve-brut"></dd>
             <dt>Net</dt><dd class="net" id="geneve-net"></dd>
@@ -71,30 +75,30 @@
       </div>
 
       <div class="carte ecart">
-        <p class="etiquette">Différence nette ce mois</p>
+        <p class="etiquette">Ce que tu perds ce mois</p>
         <p class="gros" id="diff-net">0 CHF</p>
         <p class="sous" id="diff-brut"></p>
+      </div>
 
-        <div class="stats">
-          <div>
-            <p class="chiffre" id="heures-offertes">0 h</p>
-            <p>équivalent en heures de travail au tarif genevois</p>
-          </div>
-          <div>
-            <p class="chiffre" id="par-heure">3,15 CHF</p>
-            <p>d'écart par heure</p>
-          </div>
-          <div>
-            <p class="chiffre" id="ecart-pct">14,7 %</p>
-            <p>d'écart sur le taux horaire</p>
-          </div>
+      <div class="stats">
+        <div class="carte stat s1">
+          <p class="chiffre" id="heures-offertes">0 h</p>
+          <p>travaillées gratuitement, comparé à Genève</p>
+        </div>
+        <div class="carte stat s2">
+          <p class="chiffre">1&nbsp;h sur <span id="une-sur">8</span></p>
+          <p>payée en moins par rapport à Genève</p>
+        </div>
+        <div class="carte stat s3">
+          <p class="chiffre" id="par-heure">3,15 CHF</p>
+          <p>de moins à chaque heure</p>
         </div>
       </div>
 
       <div class="carte annee">
-        <p class="etiquette">Sur une année au même rythme</p>
+        <p class="etiquette">Ce que tu perds sur un an</p>
         <p class="gros-annee" id="diff-annee">0 CHF</p>
-        <p class="sous">net, soit <strong id="heures-annee">0 h</strong> de travail (<span id="jours-annee">0 jours</span> à 8&nbsp;h)</p>
+        <p class="sous"><strong id="heures-annee">0 h</strong> travaillées gratuitement, soit <strong id="jours-annee">0 jours</strong> à 8&nbsp;h</p>
       </div>
 
       <button id="partager" class="partager" type="button">Partager le calculateur</button>
@@ -105,15 +109,15 @@
       <details>
         <summary>Méthode de calcul</summary>
         <p>Arrondi aux 5 centimes. Vacances 8,33 % et jours fériés 0,42 % du salaire horaire, indemnité vêtements 20 CHF (non soumise aux cotisations). Cotisations : AVS 5,3 %, AC 1,1 %, LPCFam 0,09 %, AANP 0,425 %, IJM 0,705 %.</p>
-        <p>LPP : salaire du mois × 12, moins la déduction de coordination de 26 460 CHF (salaire assuré minimum 3 780 CHF/an, chiffres 2026), taux estimé 3,37 %. Si tu entres le montant de ta fiche, ton taux réel est utilisé.</p>
-        <p>Équivalent en heures = heures × (24,60 − 21,45) ÷ 24,60.</p>
+        <p>LPP : salaire du mois × 12, moins la déduction de coordination de 26 460 CHF (salaire assuré minimum 3 780 CHF/an, chiffres 2026), taux estimé selon l'âge : moins de 25 ans 0,35 % ; 25-34 ans 3,37 % ; 35-44 ans 4,81 % ; 45-54 ans 7,21 % ; 55 ans et plus 8,65 % (proportionnel aux bonifications légales de 7, 10, 15 et 18 %).</p>
+        <p>Heures travaillées gratuitement = heures × (24,60 − 21,45) ÷ 24,60 : c'est la différence de salaire exprimée en heures payées au tarif genevois. Taux de Lausanne utilisé : 21,4467 CHF/h (64,34 ÷ 3), arrondi à 21,45 à l'affichage.</p>
         <p>Pour information : le salaire minimum genevois est de 24,59 CHF/h en 2026 et passera à 24,73 CHF/h le 1<sup>er</sup> janvier 2027, vacances et jours fériés en plus.</p>
       </details>
       <p>Calcul indicatif. Tes heures et ton salaire ne quittent pas ton appareil.</p>
     </footer>
   </main>
 
-  <script src="calcul.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="calcul.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

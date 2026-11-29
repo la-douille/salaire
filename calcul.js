@@ -2,7 +2,8 @@
 // Tous les montants sont arrondis aux 5 centimes, comme sur les fiches.
 
 const TAUX = {
-  lausanne: 21.45,
+  // Taux effectif 21,4467 (= 64,34 / 3), affiché 21.45.
+  lausanne: 64.34 / 3,
   geneve: 24.60,
 };
 
@@ -24,9 +25,19 @@ const LPP = {
   deductionCoordination: 26460,  // CHF / an
   coordonneMin: 3780,            // CHF / an
   coordonneMax: 64260,           // CHF / an
-  // Part employé estimée, en % du salaire coordonné.
-  // Si l'utilisateur entre le montant LPP de sa fiche, son taux personnel est recalculé à partir de là.
+  // Part employé estimée à 25-34 ans, en % du salaire coordonné.
   tauxEmploye: 0.03365,
+};
+
+// Taux employé estimé selon l'âge : le taux de base (25-34 ans) est mis à l'échelle
+// des bonifications de vieillesse légales (7 / 10 / 15 / 18 %).
+// Avant 25 ans, pas d'épargne vieillesse : seulement une petite cotisation risque (estimée).
+const TAUX_LPP_AGE = {
+  18: 0.0035,
+  25: LPP.tauxEmploye,
+  35: LPP.tauxEmploye * 10 / 7,
+  45: LPP.tauxEmploye * 15 / 7,
+  55: LPP.tauxEmploye * 18 / 7,
 };
 
 function arrondi5(x) {
@@ -74,11 +85,5 @@ function calculerFiche(heures, tauxHoraire, lpp = false) {
   };
 }
 
-// Retrouve le taux LPP personnel à partir du montant LPP lu sur une fiche à 21.45 CHF/h.
-function tauxLppDepuisFiche(montantMensuel, heures) {
-  const coordonne = salaireCoordonne(salaireDeBase(heures, TAUX.lausanne).baseCotisations);
-  return montantMensuel * 12 / coordonne;
-}
-
 if (typeof module !== "undefined")
-  module.exports = { TAUX, PARAMS, LPP, arrondi5, salaireCoordonne, calculerFiche, tauxLppDepuisFiche };
+  module.exports = { TAUX, PARAMS, LPP, TAUX_LPP_AGE, arrondi5, salaireCoordonne, calculerFiche };

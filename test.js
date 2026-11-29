@@ -1,20 +1,23 @@
 // Tests du calcul (exemples inventés). Lancer avec : node test.js
-const { calculerFiche, tauxLppDepuisFiche, LPP } = require("./calcul.js");
+const { calculerFiche, LPP, TAUX, TAUX_LPP_AGE } = require("./calcul.js");
 
 const auto = { taux: LPP.tauxEmploye };
 const cas = [
   // Sans LPP
-  { heures: 100, taux: 21.45, lpp: false, brut: 2352.70, net: 2174.95 },
+  { heures: 100, taux: TAUX.lausanne, lpp: false, brut: 2352.30, net: 2174.60 },
   { heures: 100, taux: 24.60, lpp: false, brut: 2695.25, net: 2491.40 },
   // LPP auto, salaire assuré minimal des deux côtés → même LPP
-  { heures: 60, taux: 21.45, lpp: auto, brut: 1419.60, net: 1302.35 },
+  { heures: 60, taux: TAUX.lausanne, lpp: auto, brut: 1419.40, net: 1302.20 },
   { heures: 60, taux: 24.60, lpp: auto, brut: 1625.15, net: 1492.30 },
   // LPP auto, salaire assez haut → LPP plus élevée à Genève
-  { heures: 130, taux: 21.45, lpp: auto, brut: 3052.50, net: 2793.55 },
+  { heures: 130, taux: TAUX.lausanne, lpp: auto, brut: 3052.00, net: 2793.05 },
   { heures: 130, taux: 24.60, lpp: auto, brut: 3497.85, net: 3189.95 },
-  // Taux personnel retrouvé depuis une fiche (40 CHF de LPP pour 130 h à 21.45)
-  { heures: 130, taux: 24.60, lpp: { taux: tauxLppDepuisFiche(40, 130) }, brut: 3497.85, net: 3171.25 },
-  { heures: 130, taux: 21.45, lpp: { taux: tauxLppDepuisFiche(40, 130) }, brut: 3052.50, lppAttendu: 40 },
+  // Taux selon l'âge, salaire assuré minimal (3 780/an)
+  { heures: 60, taux: TAUX.lausanne, lpp: { taux: TAUX_LPP_AGE[18] }, brut: 1419.40, lppAttendu: 1.10 },
+  { heures: 60, taux: TAUX.lausanne, lpp: { taux: TAUX_LPP_AGE[25] }, brut: 1419.40, lppAttendu: 10.60 },
+  { heures: 60, taux: TAUX.lausanne, lpp: { taux: TAUX_LPP_AGE[35] }, brut: 1419.40, lppAttendu: 15.15 },
+  { heures: 60, taux: TAUX.lausanne, lpp: { taux: TAUX_LPP_AGE[45] }, brut: 1419.40, lppAttendu: 22.70 },
+  { heures: 60, taux: TAUX.lausanne, lpp: { taux: TAUX_LPP_AGE[55] }, brut: 1419.40, lppAttendu: 27.25 },
 ];
 
 let ok = true;
